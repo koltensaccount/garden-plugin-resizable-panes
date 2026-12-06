@@ -8,15 +8,16 @@
     queued = true;
     requestAnimationFrame(function () {
       queued = false;
-      var nav = document.querySelector('.filetree-sidebar');
-      var footer = document.querySelector('.dg-nav-tools-footer');
+      var nav = document.querySelector(".filetree-sidebar");
+      var footer = document.querySelector(".dg-nav-tools-footer");
       if (!footer) return;
-      var wrapper = nav && nav.closest('.filetree-wrapper');
+      var wrapper = nav && nav.closest(".filetree-wrapper");
       var rect = wrapper && wrapper.getBoundingClientRect();
-      var hidden = !nav || !rect || !rect.width || !rect.height || rect.right <= 0 || rect.left >= innerWidth || getComputedStyle(wrapper).visibility === 'hidden' || document.body.classList.contains('dg-rp-left-closed');
+      var vw = (document.documentElement && document.documentElement.clientWidth) || window.innerWidth;
+      var hidden = !nav || !rect || !rect.width || !rect.height || rect.right <= 0 || rect.left >= vw || getComputedStyle(wrapper).visibility === "hidden" || document.body.classList.contains("dg-rp-left-closed");
       var parent = hidden ? document.body : nav;
       if (footer.parentNode !== parent) parent.appendChild(footer);
-      footer.classList.toggle('dg-nav-tools-fallback', hidden);
+      footer.classList.toggle("dg-nav-tools-fallback", hidden);
     });
   }
   window.DGNavTools = {
@@ -35,7 +36,7 @@
           while (nav.firstChild) content.appendChild(nav.firstChild);
           nav.appendChild(content);
         }
-        footer = document.querySelector('.dg-nav-tools-footer');
+        footer = document.querySelector(".dg-nav-tools-footer");
         if (!footer) {
           footer = document.createElement("div");
           footer.className = "dg-nav-tools-footer";
@@ -53,13 +54,21 @@
       footer.appendChild(control);
       if (!observing) {
         observing = true;
-        window.addEventListener('resize', schedule, {passive:true});
+        window.addEventListener("resize", schedule, { passive: true });
+        document.addEventListener("dg:note-unlocked", schedule);
         var observer = new MutationObserver(schedule);
-        observer.observe(document.body, {attributes:true, attributeFilter:['class']});
+        observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+        observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
         if (nav) {
-          observer.observe(nav, {attributes:true, attributeFilter:['class','style','hidden']});
-          var wrapper = nav.closest('.filetree-wrapper');
-          if (wrapper) observer.observe(wrapper, {attributes:true, attributeFilter:['class','style','hidden']});
+          observer.observe(nav, { attributes: true, attributeFilter: ["class", "style", "hidden"] });
+          var wrapper = nav.closest(".filetree-wrapper");
+          if (wrapper) {
+            observer.observe(wrapper, { attributes: true, attributeFilter: ["class", "style", "hidden"] });
+            if (window.ResizeObserver) {
+              var resizeObserver = new ResizeObserver(schedule);
+              resizeObserver.observe(wrapper);
+            }
+          }
         }
       }
       schedule();

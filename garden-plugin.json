@@ -19,7 +19,7 @@
     {
       "key": "enabled",
       "name": "Enable resizable panes",
-      "description": "Turn the resizing behavior on or off without disabling the whole plugin.",
+      "description": "Enable or disable pane resizing and the Reading width control.",
       "type": "boolean",
       "default": true
     },
@@ -33,7 +33,7 @@
     {
       "key": "defaultRightWidth",
       "name": "Default right pane width",
-      "description": "Initial width in pixels for the right sidebar/TOC pane.",
+      "description": "Initial width in pixels for the right sidebar pane.",
       "type": "number",
       "default": 300
     },
@@ -47,7 +47,7 @@
     {
       "key": "maxViewportPercent",
       "name": "Maximum pane viewport percent",
-      "description": "Largest allowed width for a side pane as a percentage of the viewport.",
+      "description": "Largest allowed width for a side pane as a percentage of the viewport (clamped between 5% and 80%).",
       "type": "number",
       "default": 40
     },
@@ -68,7 +68,7 @@
     {
       "key": "persistWidths",
       "name": "Remember resized widths",
-      "description": "Store visitor pane widths in localStorage between page loads.",
+      "description": "Remember visitor pane widths, collapsed state, and reading width in their browser between visits.",
       "type": "boolean",
       "default": true
     }
