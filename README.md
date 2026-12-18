@@ -1,28 +1,35 @@
-# Resizable Panes & Reading Width
+# Resizable Panes and Reading Width
 
-Let readers drag your Digital Garden's sidebars to any comfortable width, collapse panels out of the way, and dial in an ideal reading width for long notes.
+Resizable Panes and Reading Width lets Digital Garden readers resize sidebars, collapse side panes, and set a custom line width for long notes.
 
-![Resizable left navigation pane, right TOC pane, and Reading width dialog in a Digital Garden](screenshot.png)
+![Resizable left navigation pane, right table of contents pane, and Reading width dialog in a Digital Garden](screenshot.png)
 
 ## Installation
 
-**Requirements:** A Digital Garden site built with plugin support (Obsidian Digital Garden with **Settings > Digital Garden > Plugins > Manage plugins**, and a garden template that includes `src/helpers/pluginLoader.js`).
+This plugin requires a Digital Garden site with plugin support, using Obsidian Digital Garden under Settings, then Digital Garden, then Plugins, then Manage plugins, and a garden template that includes `src/helpers/pluginLoader.js`.
 
-1. **In Obsidian (recommended):** Open **Settings > Digital Garden > Plugins > Manage plugins > Browse & install**. Until listed in the community gallery, choose **Install from GitHub** and enter `koltensaccount/garden-plugin-resizable-panes`. Installation copies plugin files only; no build scripts or extra dependencies need to run on your garden. Save settings and let your site rebuild.
-2. **From a local clone (optional):** Run `npm run install:garden -- /path/to/your/garden` to copy the plugin files into `src/plugins/resizable-panes/` without overwriting your saved settings.
+### Install in Obsidian
+
+1. Open Settings, go to Digital Garden, then Plugins, then Manage plugins, and choose Browse and install.
+2. Until the plugin appears in the community gallery, choose Install from GitHub and enter `koltensaccount/garden-plugin-resizable-panes`.
+3. Save your settings and let your site rebuild. Installation copies plugin files only and requires no extra build scripts or dependencies on your garden.
+
+### Install from a local clone
+
+Run `npm run install:garden -- /path/to/your/garden` to copy the plugin files into `src/plugins/resizable-panes/` without overwriting saved settings.
 
 ## Usage
 
-- **Drag to resize (desktop above 1400 px):** Drag the divider next to the left file tree or right sidebar with a mouse or touch screen. Resizing activates above `1400 px` whenever the viewport is wide enough to satisfy your configured minimum pane widths, minimum content width, and gaps. Press `Escape` while dragging to cancel and restore the previous width.
-- **Keyboard shortcuts:** Tab to either divider and press `Left` or `Right` arrows to resize by `10 px` (`Shift`+Arrow for `40 px`), `Home` to jump to the minimum pane width, or `End` to jump to the maximum pane width.
-- **Collapse and reopen:** Drag a pane to its minimum width (or press an arrow key below minimum) to collapse it out of the way. While dragging, slide back out before releasing to cancel; once collapsed, click or press Enter on the bottom-left or bottom-right reopen button to restore the pane and return focus to its divider.
-- **Reading width control:** Click the **Reading width** (`↔`) button at the bottom of the left sidebar (or in the bottom-left corner when navigation is hidden) to adjust note line width between `480 px` and `1440 px` in `20 px` steps, or click **Full width** to reset. Your preferred widths stay saved separately from temporary smaller-window limits.
-- **Tablets, small laptops, and mobile (`1400 px` and under):** Digital Garden switches its right sidebar into a bottom sheet at `1400 px` and below, so drag dividers pause automatically and standard layout controls take over. On `1001-1400 px` screens with a visible left sidebar, notes stay clear of the navigation bar even if your theme centers content or you set a wide reading width. On `1000 px` and below, standard mobile layout applies.
-- **Canvas and Note Lock support:** Canvas pages are left unchanged. If you use Note Lock, unlocking a password-protected note automatically recalculates desktop right-pane space, sidebar footer placement, and compact navigation clearance.
+- **Drag dividers on wide screens.** Above `1400 px`, drag the divider beside the left file tree or right sidebar with a mouse or touch screen whenever the viewport fits your configured minimum pane widths, minimum content width, and gaps. Press `Escape` while dragging to cancel and restore the previous width.
+- **Resize from the keyboard.** Tab to either divider and press `Left` or `Right` to move by `10 px`, hold `Shift` with an arrow key to move by `40 px`, press `Home` for the minimum pane width, or press `End` for the maximum pane width.
+- **Collapse and reopen side panes.** Drag a pane down to its minimum width, or press an arrow key past the minimum, to collapse it. Slide back before releasing to cancel. Once collapsed, click or press `Enter` on the bottom-left or bottom-right reopen button to restore the pane and return focus to its divider.
+- **Adjust reading width.** Click the Reading width button, marked `↔`, in the bottom of the left sidebar, or in the bottom-left corner when navigation is hidden, to set note line width between `480 px` and `1440 px` in `20 px` steps. Click Full width to reset. Preferred widths stay saved separately from temporary smaller-window limits.
+- **Switch layout at 1400 px and below.** Digital Garden moves its right sidebar into a bottom sheet at `1400 px` and below, so drag dividers pause and standard layout controls take over. On screens from `1001` to `1400 px` with a visible left sidebar, notes stay clear of the navigation bar even if your theme centers content or you set a wide reading width. At `1000 px` and below, the standard mobile layout applies.
+- **Keep canvas pages and Note Lock working.** Canvas pages stay untouched. When Note Lock unlocks a password-protected note, the plugin recalculates desktop right-pane space, sidebar footer placement, and compact navigation clearance.
 
 ## Settings
 
-Configure these in Obsidian under **Settings > Digital Garden > Plugins > Resizable Panes & Reading Width**:
+Configure these options in Obsidian under Settings, then Digital Garden, then Plugins, then Resizable Panes and Reading Width:
 
 | Setting | Key | Default | What it controls |
 | --- | --- | --- | --- |
@@ -30,30 +37,35 @@ Configure these in Obsidian under **Settings > Digital Garden > Plugins > Resiza
 | Default left pane width | `defaultLeftWidth` | `260 px` | Starting width of the left navigation pane. |
 | Default right pane width | `defaultRightWidth` | `300 px` | Starting width of the right sidebar pane. |
 | Minimum pane width | `minPaneWidth` | `200 px` | Smallest width a side pane can shrink to before collapsing. |
-| Maximum pane viewport percent | `maxViewportPercent` | `40%` | Maximum share of viewport width any side pane may take (clamped between 5% and 80%). |
-| Minimum content width | `mainMinWidth` | `560 px` | Minimum readable width always reserved for the note body. |
-| Content gap | `paneGap` | `24 px` | Space preserved between side panes and the note body. |
-| Remember resized widths | `persistWidths` | `true` | Saves visitor pane widths, collapsed state, and reading width in browser storage (`localStorage`). |
+| Maximum pane viewport percent | `maxViewportPercent` | `40%` | Maximum share of viewport width any side pane may take, clamped between 5% and 80%. |
+| Minimum content width | `mainMinWidth` | `560 px` | Minimum readable width reserved for the note body. |
+| Content gap | `paneGap` | `24 px` | Space kept between side panes and the note body. |
+| Remember resized widths | `persistWidths` | `true` | Saves visitor pane widths, collapsed state, and reading width in browser `localStorage`. |
 
-## Compatibility, Privacy & Accessibility
+## Compatibility, privacy, and accessibility
 
-- **Works standalone or with other Digital Garden plugins:** Compatible with TOC Settings, Reading Progress, Heading Folding, Appearance & Reading Controls, Clean Print, and Note Lock. When multiple reading controls are enabled, they share a single footer bar in the left sidebar (or a compact bottom-left bar if navigation is hidden).
-- **Accessible by default:** Dividers expose separator roles, width bounds, and visible focus indicators; all controls include screen-reader labels, comfortable touch targets, and reduced-motion support.
-- **Print-safe:** Custom screen widths, drag dividers, and toolbar buttons never affect printed pages.
-- **Privacy and browser storage:** Stores up to five layout preferences in the visitor's browser (`localStorage`: left/right pane widths, collapsed state, and reading width). No cookies or network requests are used, and if browser storage is blocked or disabled in plugin settings, the plugin falls back safely to defaults.
+- **Share controls with companion plugins.** Works standalone or alongside TOC Settings, Reading Progress, Heading Folding, Appearance and Reading, Clean Print, and Note Lock. When multiple reading plugins are enabled, they share a single footer bar in the left sidebar, or a bottom-left bar if navigation is hidden.
+- **Support assistive technology and touch.** Dividers expose separator roles, width bounds, and visible focus outlines. All controls include screen-reader labels, touch-sized hit targets, and `prefers-reduced-motion` support.
+- **Leave printed output unchanged.** Custom screen widths, drag dividers, and toolbar buttons never affect printed pages.
+- **Keep preferences local.** Stores up to 5 layout values in browser `localStorage`, covering left and right pane widths, collapsed state, and reading width. The plugin sets no cookies and makes no network requests. If browser storage is blocked or turned off in settings, defaults apply.
 
 ## FAQ
 
-- **Why do pane dividers disappear on my 13-inch laptop or zoomed browser?**
-  Digital Garden switches its right sidebar into a bottom sheet at `1400 px` viewport width and below (including zoomed screens whose effective width is `<= 1400 px`). Side-pane dragging activates above `1400 px` (provided the screen fits your configured minimums), while your Reading width setting continues working on compact desktop screens (`1001-1400 px`).
-- **Does this collect visitor data or send requests anywhere?**
-  No. Preferences are stored strictly in the visitor's browser (`localStorage`), and you can disable persistence completely via **Remember resized widths**.
-- **Does it affect Obsidian Canvas pages or password-locked notes?**
-  Canvas pages are untouched. When Note Lock unlocks a protected page, desktop and compact pane geometry updates automatically.
+### Why do pane dividers disappear on a 13-inch laptop or zoomed browser?
+
+Digital Garden switches its right sidebar into a bottom sheet at `1400 px` viewport width and below, including zoomed viewports at `1400 px` or narrower. Side-pane dragging activates above `1400 px` when the viewport fits your configured minimums, while your Reading width setting continues working from `1001` to `1400 px`.
+
+### Does this collect visitor data or send requests anywhere?
+
+No. Preferences stay in the visitor's browser `localStorage`, and you can turn persistence off with Remember resized widths.
+
+### Does it affect Obsidian canvas pages or password-locked notes?
+
+Canvas pages stay untouched. When Note Lock unlocks a protected page, desktop and compact pane geometry updates on unlock.
 
 ## Development
 
-Node 22+; run `npm ci`, `npm run check`, and `npm test`. Tests use Node's test runner and Playwright with an automatically discovered Chrome, Edge, or Playwright Chromium binary (`CHROME_PATH` overrides discovery). CI runs on Ubuntu with Chrome. Browser tests never invoke an OS print dialog. Real upstream integration and combination checks are documented in `VALIDATION.md`.
+Development requires Node.js 22 or newer. Run `npm ci`, `npm run check`, and `npm test`. Tests use Node's test runner and Playwright with Chrome, Edge, or Playwright Chromium. Set `CHROME_PATH` to specify a browser binary. Continuous integration runs on Ubuntu with Chrome, and browser tests never open an operating system print dialog. Upstream integration and combination checks are recorded in `VALIDATION.md`.
 
 ## License
 
